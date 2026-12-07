@@ -5,14 +5,15 @@ super charge your subscription management.
 
 # Quick start
 
-1. In `sanity_test.go` and replace `TODO_SECRET_KEY` with your OpenPay secret token
+1. Set `OPENPAY_SECRET_TOKEN` in your environment. Keep credentials out of source files.
 
-In staging your secret token would start with `st_stg_*` and in prod `st_prod_*`
-
+The integration test defaults to staging. Set `OPENPAY_BASE_URL` to choose a different environment.
 
 2. `go build`
 
 3. `go test -v`
+
+`TestClientUsage` creates a product and price in the selected account. It is skipped when `OPENPAY_SECRET_TOKEN` is unset.
 
 
 ## Overview
